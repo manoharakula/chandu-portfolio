@@ -1,4 +1,5 @@
 import { useScrollReveal } from '@/hooks/useScrollReveal';
+import { Phone, Mail, Instagram, MessageCircle } from 'lucide-react';
 
 export function ContactSection() {
   const { ref, isVisible } = useScrollReveal<HTMLDivElement>();
@@ -26,10 +27,61 @@ export function ContactSection() {
             My work is designed with clear narrative intent, visual grammar, and practical production planning — balancing creative depth with funding viability. If you’re exploring meaningful cinema with defined execution pathways, I’d be glad to connect.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
-            <a href="mailto:contact@chanduakula.com" className="btn-primary">
+          <div className="flex flex-col items-center gap-8 mb-16">
+            <a href="mailto:chandugoudarts@gmail.com" className="btn-primary">
               Get in Touch
             </a>
+
+            <div className="flex flex-wrap items-center justify-center gap-6">
+              {/* Phone */}
+              <a
+                href="tel:+919908694652"
+                className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
+                title="Call"
+              >
+                <div className="p-3 rounded-full bg-background border border-border group-hover:border-primary transition-colors">
+                  <Phone className="w-5 h-5" />
+                </div>
+                <span className="hidden md:inline text-sm">+91 99086 94652</span>
+              </a>
+
+              {/* Gmail */}
+              <a
+                href="mailto:chandugoudarts@gmail.com"
+                className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
+                title="Email"
+              >
+                <div className="p-3 rounded-full bg-background border border-border group-hover:border-primary transition-colors">
+                  <Mail className="w-5 h-5" />
+                </div>
+              </a>
+
+              {/* WhatsApp */}
+              <a
+                href="https://wa.me/919908694652"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
+                title="WhatsApp"
+              >
+                <div className="p-3 rounded-full bg-background border border-border group-hover:border-primary transition-colors">
+                  <MessageCircle className="w-5 h-5" />
+                </div>
+              </a>
+
+              {/* Instagram */}
+              <a
+                href="https://www.instagram.com/u_rs_chandu_goud?igsh=MTd6ejJhaGoza2MxZA=="
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
+                title="Instagram"
+              >
+                <div className="p-3 rounded-full bg-background border border-border group-hover:border-primary transition-colors">
+                  <Instagram className="w-5 h-5" />
+                </div>
+              </a>
+            </div>
           </div>
 
           <div className="pt-12 border-t border-border">

@@ -11,11 +11,33 @@ export function HeroSection() {
       {/* Background Image with 20% opacity */}
       {/* Background Image with 20% opacity */}
       <div className="absolute inset-0 z-0 overflow-hidden">
-        <img
-          src="/images/set-photo-1.jpg"
-          alt="Background"
-          className="w-full h-full object-cover object-center opacity-20 blur-sm scale-110 transition-transform duration-1000"
-        />
+        {/* Dynamic Background Media */}
+        {(() => {
+          const bgSource = "/images/veo-studio-creation-4.0s copy.gif";
+          const isVideo = bgSource.endsWith('.mp4') || bgSource.endsWith('.mov') || bgSource.endsWith('.webm');
+
+          if (isVideo) {
+            return (
+              <video
+                src={bgSource}
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="w-full h-full object-cover opacity-30 scale-105"
+              />
+            );
+          }
+
+          return (
+            <img
+              src={bgSource}
+              alt="Cinematic Background"
+              className="w-full h-full object-cover opacity-30 scale-105"
+            />
+          );
+        })()}
+
         {/* Cinematic Overlays */}
         <div className="absolute inset-0 bg-background/40 mix-blend-overlay" />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/60" />

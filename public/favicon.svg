@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="none">
+  <!-- Minimalist, Professional Chair Icon -->
+  
+  <!-- Back Rest - Deep Navy/Black for Professionalism -->
+  <path d="M6 5 h12 v5 c0 1 -1 1 -1 1 h-10 c0 0 -1 0 -1 -1 z" fill="#1E293B" />
+  <text x="12" y="9" font-family="Arial, sans-serif" font-size="2.5" font-weight="bold" fill="#F8FAFC" text-anchor="middle" letter-spacing="0.2">DIRECTOR</text>
+  
+  <!-- Frame - Sleek Metallic Silver/Grey -->
+  <path d="M5 12 h14 v2 h-14 z" fill="#334155" /> <!-- Seat -->
+  
+  <!-- Arms -->
+  <path d="M4 8 v4" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M20 8 v4" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  
+  <!-- Legs (Crossed) -->
+  <path d="M7 14 L17 22" stroke="#475569" stroke-width="2" stroke-linecap="round" />
+  <path d="M17 14 L7 22" stroke="#475569" stroke-width="2" stroke-linecap="round" />
+  
+  <!-- Accent - Subtle Gold Touch for Premium feel -->
+  <circle cx="12" cy="18" r="0.8" fill="#F59E0B" />
+  
+</svg>

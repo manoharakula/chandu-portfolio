@@ -1,39 +1,51 @@
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { useState } from 'react';
-import { FileText, X, Eye } from 'lucide-react';
+import { FileText, X, Eye, Lock } from 'lucide-react';
 
 // Google Drive embed links (Replace these with your actual Drive embed URLs)
 // Example: https://drive.google.com/file/d/FILE_ID/preview
 const documents = [
   {
     title: 'Pitch Deck',
-    driveUrl: '', // TODO: Add Google Drive Link
+    driveUrl: 'https://drive.google.com/file/d/18Oc7qEwNB4dcgAtR0pf3rOShi3LZ-WOZ/preview',
     description: 'Complete project vision, market strategy, and narrative overview.',
-    thumbnail: '/images/ybtb-poster.jpg'
+    thumbnail: '/images/Pitch_deck.jpg',
+    isLocked: false
   },
   {
     title: 'Look Book',
-    driveUrl: '', // TODO: Add Google Drive Link
+    driveUrl: 'https://drive.google.com/file/d/134koxC-bV3LlTkmdf8kjF4NmfT-KOyf3/preview',
     description: 'Visual references, color palettes, and typographic tone.',
-    thumbnail: '/images/ybtb-screenshot-1.png'
+    thumbnail: '/images/Look_book.png',
+    isLocked: false
   },
   {
     title: 'Final Script',
-    driveUrl: '', // TODO: Add Google Drive Link
+    driveUrl: '',
     description: 'The complete screenplay detailing dialogue and action.',
-    thumbnail: '/images/ybtb-screenshot-3.png'
+    thumbnail: '/images/Final_Script.jpeg',
+    isLocked: true
   },
   {
     title: 'CCU Blue Print',
-    driveUrl: '', // TODO: Add Google Drive Link
+    driveUrl: 'https://drive.google.com/file/d/1MY27inAMIILS_JlG7uf7fy3U4HQPJTZo/preview',
     description: 'Architectural breakdown of the Cinematic Universe.',
-    thumbnail: '/images/ybtb-screenshot-6.png'
+    thumbnail: '/images/CCU.png',
+    isLocked: false
   },
 ];
 
 export function VisualGallery() {
   const { ref, isVisible } = useScrollReveal<HTMLDivElement>();
   const [activeDoc, setActiveDoc] = useState<string | null>(null);
+
+  const handleDocClick = (doc: typeof documents[0]) => {
+    if (doc.isLocked) {
+      window.location.href = 'mailto:chandugoudarts@gmail.com?subject=Request Access: Final Script&body=Hi Chandu, I would like to request access to read the Final Script.';
+    } else {
+      setActiveDoc(doc.driveUrl);
+    }
+  };
 
   return (
     <section ref={ref} className="section-padding bg-background/50">
@@ -50,7 +62,7 @@ export function VisualGallery() {
           {documents.map((doc, index) => (
             <button
               key={index}
-              onClick={() => setActiveDoc(doc.driveUrl)}
+              onClick={() => handleDocClick(doc)}
               className={`group relative h-80 rounded-xl overflow-hidden text-left transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
                 }`}
               style={{ transitionDelay: `${index * 100}ms` }}
@@ -78,8 +90,17 @@ export function VisualGallery() {
                 </p>
 
                 <div className="flex items-center text-sm font-medium text-white/50 group-hover:text-white transition-colors">
-                  <Eye className="w-4 h-4 mr-2" />
-                  <span>View Document</span>
+                  {doc.isLocked ? (
+                    <>
+                      <Lock className="w-4 h-4 mr-2" />
+                      <span>Request Access</span>
+                    </>
+                  ) : (
+                    <>
+                      <Eye className="w-4 h-4 mr-2" />
+                      <span>View Document</span>
+                    </>
+                  )}
                 </div>
               </div>
             </button>

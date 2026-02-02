@@ -3,12 +3,11 @@ import { useState } from 'react';
 import { Play } from 'lucide-react';
 
 const projectImages = [
-  '/images/ybtb-screenshot-1.png',
-  '/images/ybtb-screenshot-2.png',
-  '/images/ybtb-screenshot-3.png',
-  '/images/ybtb-screenshot-4.png',
-  '/images/ybtb-screenshot-5.png',
-  '/images/ybtb-screenshot-6.png',
+  '/images/Main_1.jpeg',
+  '/images/Main_2.jpeg',
+  '/images/Main_3.jpeg',
+  '/images/Main_4.jpeg',
+  '/images/Main_5.png',
 ];
 
 // Google Drive embed links (Replace these with your actual Drive embed URLs)
@@ -16,15 +15,15 @@ const projectImages = [
 const projectVideos = [
   {
     id: 1,
-    title: 'AI KALA',
-    thumbnail: '/images/ybtb-screenshot-4.png',
+    title: 'Glimpse',
+    thumbnail: '/images/AI_Kala.png',
     videoUrl: 'https://drive.google.com/file/d/1X5xDvZFuCBOJW-8cHpwuTGFsMKo04FTB/preview',
     type: 'drive'
   },
   {
     id: 2,
-    title: 'AI WORLD BUILDING',
-    thumbnail: '/images/ybtb-screenshot-5.png',
+    title: 'World Building',
+    thumbnail: '/images/AI_World.png',
     videoUrl: 'https://drive.google.com/file/d/1KaH60B6I7TF0j6VFNO5DSLOZCDl53tYN/preview',
     type: 'drive'
   },
@@ -43,7 +42,7 @@ export function FeaturedProject() {
             }`}
         >
           <p className="text-subhead text-primary mb-4">Featured Project</p>
-          <h2 className="text-headline">YBTB</h2>
+          <h2 className="text-headline">Yad Bhavam Tad Bhavati</h2>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
@@ -62,18 +61,13 @@ export function FeaturedProject() {
                 </p>
               </div>
 
-              <div className="py-2">
-                <p className="text-xl font-display text-primary tracking-wide">“Yad Bhavam Tad Bhavati”</p>
-              </div>
-
               <div>
                 <h3 className="text-sm uppercase tracking-widest text-muted-foreground mb-3">
                   Logline
                 </h3>
                 <div className="text-lg md:text-xl font-medium space-y-2 leading-tight">
                   <p className="uppercase">A MUTE THIEF IS CAST OUT OF HIS VILLAGE.</p>
-                  <p className="uppercase">WHEN A KILLER BORN FROM THE VILLAGE’S OWN MISTAKES RETURNS, THE THIEF COMES BACK AND SAVES IT BY</p>
-                  <p className="uppercase text-primary">THINKING LIKE THE KILLER.</p>
+                  <p className="uppercase">WHEN A KILLER BORN FROM THE VILLAGE’S OWN MISTAKES RETURNS, THE THIEF COMES BACK AND SAVES IT BY THINKING LIKE THE KILLER.</p>
                 </div>
               </div>
 
@@ -171,7 +165,7 @@ export function FeaturedProject() {
             }`}
         >
           <h3 className="text-sm uppercase tracking-widest text-muted-foreground mb-8 text-center">
-            Project Videos
+            AI Video Generation
           </h3>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
@@ -199,9 +193,9 @@ export function FeaturedProject() {
                   </div>
                 </div>
 
-                {/* Title */}
+                {/* Title Overlay */}
                 <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-background/90 to-transparent">
-                  <p className="text-sm font-medium text-foreground">{video.title}</p>
+                  <p className="text-sm font-medium text-foreground tracking-wide uppercase">{video.title}</p>
                 </div>
               </button>
             ))}
